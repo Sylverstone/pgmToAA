@@ -1,6 +1,6 @@
 # pgmToAA
 
-pgmToAA est une application console permettant de transformer un fichier .pgm en ASCII Art.
+pgmToAA est une application console permettant de transformer un fichier .pgm en ASCII Art. Elle a été développé pendant 2 jours.
 
 # Utilisation
 
