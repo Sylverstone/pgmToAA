@@ -15,4 +15,5 @@ void CheckIfOpen(std::ofstream& Flux, std::string& FluxName);
 std::vector<std::string> splitStr(const char* str, char delimiter);
 std::string joinStr(std::vector<std::string>& str, char joineur);
 
-std::string LookIfFileIsPgm(std::string ReadFluxFile, char* argv[]);
+std::string LookIfFileIsPgm(std::string ReadFluxFile, char* argv[], const std::string pwd);
+std::string GetLocationExe(const char* const location);

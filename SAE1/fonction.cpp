@@ -25,7 +25,7 @@ std::vector<std::string> verifcationArg(int argc, char* argv[])
 
 	std::string FileName = " ";
 	std::string outputFile = " ";
-	std::string paletteFile = "palette.txt";
+	std::string paletteFile = GetLocationExe(argv[0]) + '\\' + "palette.txt";
 	std::string width = " ";
 	std::string height = " ";
 	std::vector<std::string> listData;
@@ -185,19 +185,17 @@ std::string joinStr(std::vector<std::string>& str, char joineur)
 }
 
 //Si le fichier n'est pas un .pgm, il est automatiquement transformer en .pgm
-std::string LookIfFileIsPgm(std::string ReadFluxFile, char* argv[])
+std::string LookIfFileIsPgm(std::string ReadFluxFile, char* argv[], const std::string pwd)
 {
 	std::vector<std::string> ParsedStr = splitStr(ReadFluxFile.c_str(), '.');
 
 	if (ParsedStr.back() != "pgm")
 	{
-		std::vector<std::string> p = splitStr(argv[0], '\\');
-		p.pop_back();
-		std::string exeLocation = joinStr(p, '\\') + '\\';
+		std::string exeLocation = GetLocationExe(argv[0]) + '\\';
 		//l'utilisateur n'a pas rentré un .pgm
 		std::cout << ReadFluxFile << " n'est pas un .pgm. Il va donc être transformé\n"
 			"Pour ce faire nous utiliserons l'utilitaire 'img2pgm' qui est fourni avec cette application\n";
-		const std::string cmd = exeLocation + "img2pgm.exe " + ReadFluxFile;
+		const std::string cmd = "\"" + exeLocation + "img2pgm.exe" + "\" " + pwd + "\\" + ReadFluxFile;
 		std::cout << "commande : " << cmd << "\n";
 		int returnCode = system(cmd.c_str());
 		if (returnCode != 0)
@@ -207,4 +205,12 @@ std::string LookIfFileIsPgm(std::string ReadFluxFile, char* argv[])
 		ReadFluxFile = joinStr(ParsedStr, '.');
 	}
 	return ReadFluxFile;
+}
+
+std::string GetLocationExe(const char* const location)
+{
+	std::vector<std::string> p = splitStr(location, '\\');
+	//On retire la fin du chemin qui le nom de l'exe
+	p.pop_back();
+	return joinStr(p, '\\');
 }

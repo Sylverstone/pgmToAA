@@ -7,7 +7,7 @@
 #include "pgmToAA_cui.h"
 #include "fonction.h"
 
-using std::filesystem::directory_iterator;
+using namespace std::filesystem;
 
 
 std::string AfficheFichierPWD(std::string& FileName)
